@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aastha Jha | AIML Engineer & Data Scientist</title>
-    <meta name="description" content="Portfolio of Aastha Jha - First-Year B.Tech CSE (AIML) Student & IIT Madras BSc Data Science Aspirant. Builder, Leader, Dreamer.">
-    
+    <meta name="description"
+        content="Portfolio of Aastha Jha - Second-Year B.Tech CSE (AIML) Student & IIT Madras BSc Data Science. Builder, Leader, Dreamer.">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -18,35 +22,37 @@
         :root {
             --bg-deep: #0b0c14;
             --bg-card: rgba(255, 255, 255, 0.03);
-            --bg-nav: rgba(11, 12, 20, 0.8);
+            --bg-nav: rgba(11, 12, 20, 0.85);
             --text-main: #e2e8f0;
             --text-dim: #94a3b8;
-            --accent-primary: #5b7cfa; /* Electric Blue */
-            --accent-secondary: #a78bfa; /* Lavender */
+            --accent-primary: #5b7cfa;
+            --accent-secondary: #a78bfa;
+            --accent-featured: #38bdf8;
             --glow-primary: rgba(91, 124, 250, 0.3);
             --glow-secondary: rgba(167, 139, 250, 0.3);
+            --glow-featured: rgba(56, 189, 248, 0.25);
             --border-color: rgba(255, 255, 255, 0.1);
             --selection-bg: var(--accent-primary);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             --glass-bg: rgba(255, 255, 255, 0.03);
             --glass-border: rgba(255, 255, 255, 0.08);
-            --star-color: #ffffff;
         }
 
         [data-theme="light"] {
             --bg-deep: #f8fafc;
             --bg-card: rgba(0, 0, 0, 0.03);
-            --bg-nav: rgba(248, 250, 252, 0.8);
+            --bg-nav: rgba(248, 250, 252, 0.9);
             --text-main: #0f172a;
             --text-dim: #475569;
             --accent-primary: #3b82f6;
             --accent-secondary: #8b5cf6;
+            --accent-featured: #0ea5e9;
             --glow-primary: rgba(59, 130, 246, 0.1);
             --glow-secondary: rgba(139, 92, 246, 0.1);
+            --glow-featured: rgba(14, 165, 233, 0.15);
             --border-color: rgba(0, 0, 0, 0.1);
             --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(0, 0, 0, 0.05);
-            --star-color: #3b82f6;
+            --glass-border: rgba(0, 0, 0, 0.06);
         }
 
         * {
@@ -70,7 +76,7 @@
             transition: var(--transition);
         }
 
-        /* Background Graphics */
+        /* Background */
         .mesh-bg {
             position: fixed;
             top: 0;
@@ -86,56 +92,27 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            background-image: 
+            background-image:
                 radial-gradient(at 0% 0%, var(--glow-primary) 0, transparent 50%),
                 radial-gradient(at 100% 0%, var(--glow-secondary) 0, transparent 50%),
                 radial-gradient(at 100% 100%, var(--glow-primary) 0, transparent 50%),
                 radial-gradient(at 0% 100%, var(--glow-secondary) 0, transparent 50%);
             filter: blur(80px);
-            opacity: 0.6;
+            opacity: 0.5;
         }
 
         .noise-texture {
             position: absolute;
             inset: 0;
-            opacity: 0.05;
+            opacity: 0.04;
             pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Tagline%3Filter id='noiseFilter'%3Tagline%3FeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3Tagline%3F/filter%3Tagline%3Frect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3Tagline%3F/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
-        /* Twinkling Stars */
-        .stars-container {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .star {
-            position: absolute;
-            background: var(--star-color);
-            border-radius: 50%;
-            opacity: 0;
-            filter: drop-shadow(0 0 2px var(--star-color));
-            animation: twinkle var(--duration) ease-in-out infinite var(--delay);
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0; transform: scale(0.5); }
-            50% { opacity: var(--opacity); transform: scale(1.2); }
-        }
-
-        #star-stream-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        h1, h2, h3, .logo {
+        h1,
+        h2,
+        h3,
+        .logo {
             font-family: 'Syne', sans-serif;
             font-weight: 700;
         }
@@ -182,7 +159,7 @@
 
         nav.scrolled {
             background: var(--bg-nav);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             padding: 1rem 0;
             border-bottom: 1px solid var(--glass-border);
         }
@@ -203,7 +180,6 @@
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            position: relative;
         }
 
         .nav-links {
@@ -219,7 +195,8 @@
             position: relative;
         }
 
-        .nav-links a:hover, .nav-links a.active {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: var(--text-main);
         }
 
@@ -234,7 +211,8 @@
             transition: width 0.3s ease;
         }
 
-        .nav-links a:hover::after, .nav-links a.active::after {
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
             width: 100%;
         }
 
@@ -314,7 +292,7 @@
         }
 
         .hero-tagline {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-dim);
             margin-bottom: 3rem;
             max-width: 600px;
@@ -429,13 +407,7 @@
         }
 
         .decorative-card:hover .profile-img {
-            transform: scale(1.1);
-        }
-
-        .decorative-card i {
-            font-size: 8rem;
-            color: rgba(255, 255, 255, 0.2);
-            animation: float 6s ease-in-out infinite;
+            transform: scale(1.05);
         }
 
         /* Skills Section */
@@ -518,10 +490,88 @@
             transform: scale(1.05);
         }
 
+        /* ── Featured Project (OrthoRad-ML) ── */
+        .featured-project-wrapper {
+            margin-bottom: 2.5rem;
+        }
+
+        .featured-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-featured), var(--accent-primary));
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .project-card-featured {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.07) 0%, rgba(91, 124, 250, 0.07) 100%);
+            border: 1.5px solid var(--accent-featured);
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 0 40px -10px var(--glow-featured);
+        }
+
+        .project-card-featured:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px -15px var(--glow-featured), 0 0 30px var(--glow-featured);
+        }
+
+        .project-card-featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, var(--glow-featured) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(40%, -40%);
+            pointer-events: none;
+        }
+
+        .featured-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, var(--accent-featured), var(--accent-primary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card-featured h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .project-card-featured p {
+            color: var(--text-dim);
+            font-size: 0.98rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.65;
+        }
+
         /* Projects Section */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
 
@@ -539,9 +589,9 @@
         }
 
         .project-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             border-color: var(--accent-primary);
-            box-shadow: 0 20px 40px -20px var(--glow-primary), 0 0 20px var(--glow-primary);
+            box-shadow: 0 20px 40px -20px var(--glow-primary);
         }
 
         .project-icon {
@@ -558,8 +608,8 @@
         }
 
         .project-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
             color: var(--text-main);
         }
 
@@ -568,7 +618,7 @@
             font-size: 0.95rem;
             margin-bottom: 1.5rem;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -596,7 +646,7 @@
 
         .project-link {
             flex: 1;
-            padding: 0.7rem;
+            padding: 0.75rem;
             border-radius: 10px;
             text-align: center;
             font-weight: 600;
@@ -623,6 +673,26 @@
         }
 
         .link-live:hover {
+            filter: brightness(1.15);
+        }
+
+        .link-featured-github {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid var(--accent-featured);
+            color: var(--accent-featured);
+        }
+
+        .link-featured-github:hover {
+            background: var(--accent-featured);
+            color: #0b0c14;
+        }
+
+        .link-featured-live {
+            background: linear-gradient(135deg, var(--accent-featured), var(--accent-primary));
+            color: white;
+        }
+
+        .link-featured-live:hover {
             filter: brightness(1.1);
         }
 
@@ -707,12 +777,21 @@
 
         /* Animations */
         @keyframes blink {
-            50% { opacity: 0; }
+            50% {
+                opacity: 0;
+            }
         }
 
         @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0); }
-            50% { transform: translate(10px, -20px) rotate(5deg); }
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0);
+            }
+
+            50% {
+                transform: translate(10px, -20px) rotate(5deg);
+            }
         }
 
         /* Mobile Menu */
@@ -725,47 +804,7 @@
             cursor: pointer;
         }
 
-        /* Responsiveness */
-        @media (max-width: 992px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-            .about-visual {
-                order: -1;
-                max-width: 400px;
-                margin: 0 auto;
-            }
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .menu-toggle {
-                display: block;
-            }
-            .hero-btns {
-                flex-direction: column;
-            }
-            .contact-cards {
-                grid-template-columns: 1fr;
-            }
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .section-header h2 {
-                font-size: 2rem;
-            }
-            .typing-container {
-                font-size: 1.5rem;
-            }
-        }
-
-        /* Modal Styling */
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -833,21 +872,67 @@
             display: flex;
             gap: 1rem;
         }
+
+        /* Responsiveness */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-visual {
+                order: -1;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .typing-container {
+                font-size: 1.5rem;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <div class="mesh-bg">
         <div class="mesh-gradient"></div>
         <div class="noise-texture"></div>
-        <div class="stars-container" id="stars-container"></div>
-        <canvas id="star-stream-canvas"></canvas>
     </div>
 
     <nav id="navbar">
         <div class="container nav-content">
             <a href="#" class="logo">AJ</a>
-            
             <ul class="nav-links">
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#education" class="nav-link">Education</a></li>
@@ -855,7 +940,6 @@
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-
             <div style="display: flex; gap: 1rem; align-items: center;">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
@@ -877,7 +961,8 @@
                     I'm a&nbsp;<span id="typing-text"></span><span class="cursor"></span>
                 </div>
                 <p class="hero-tagline">
-                    First-Year B.Tech CSE (AIML) | IIT Madras BSc Data Science | Builder. Leader. Dreamer.
+                    Second-Year B.Tech CSE (AIML) &nbsp;·&nbsp; IIT Madras BSc Data Science &nbsp;·&nbsp; Builder.
+                    Leader. Dreamer.
                 </p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn btn-primary">
@@ -898,17 +983,22 @@
                         <span class="hero-greeting" style="margin-bottom: 0.5rem;">Who I am</span>
                         <h2>Passionate about AI & Data Science</h2>
                         <p>
-                            I'm currently pursuing a dual degree: <strong>B.Tech in CSE (AI & ML)</strong> from Manav Rachna University and a <strong>BSc in Data Science & Applications</strong> from IIT Madras. 
+                            I'm currently pursuing a dual degree: <strong>B.Tech in CSE (AI & ML)</strong> from Manav
+                            Rachna University and a <strong>BSc in Data Science & Applications</strong> from IIT Madras.
                         </p>
                         <p>
-                            Being at the intersection of traditional engineering and cutting-edge data science, I am driven to build intelligent systems that solve real-world problems. I am a builder at heart and a leader in practice.
+                            Being at the intersection of traditional engineering and cutting-edge data science, I am
+                            driven to build intelligent systems that solve real-world problems. I am a builder at heart
+                            and a leader in practice.
                         </p>
 
-                        <blockquote style="border-left: 4px solid var(--accent-primary); padding-left: 1rem; margin: 2rem 0; font-style: italic; color: var(--text-main); background: var(--glass-bg); padding: 1.5rem; border-radius: 0 16px 16px 0;">
+                        <blockquote
+                            style="border-left: 4px solid var(--accent-primary); padding-left: 1rem; margin: 2rem 0; font-style: italic; color: var(--text-main); background: var(--glass-bg); padding: 1.5rem; border-radius: 0 16px 16px 0;">
                             "First, solve the problem. Then, write the code."
-                            <footer style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-dim);">— John Johnson</footer>
+                            <footer style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-dim);">— John
+                                Johnson</footer>
                         </blockquote>
-                        
+
                         <div class="highlight-cards">
                             <div class="highlight-card">
                                 <i class="fa-solid fa-graduation-cap"></i>
@@ -916,7 +1006,7 @@
                             </div>
                             <div class="highlight-card">
                                 <i class="fa-solid fa-code"></i>
-                                <span>Python & C</span>
+                                <span>Python & AI/ML</span>
                             </div>
                             <div class="highlight-card">
                                 <i class="fa-solid fa-users"></i>
@@ -930,7 +1020,7 @@
                             </a>
                         </div>
                     </div>
-                    
+
                     <div class="about-visual">
                         <div class="decorative-card">
                             <img src="profile.jpg" alt="Aastha Jha" class="profile-img">
@@ -963,27 +1053,35 @@
                 <div class="skills-grid">
                     <div class="skill-group">
                         <h3><i class="fa-solid fa-graduation-cap"></i> Higher Education</h3>
-                        <div class="project-card" style="margin-bottom: 1.5rem; padding: 1.5rem; flex-direction: column; align-items: flex-start;">
+                        <div class="project-card"
+                            style="margin-bottom: 1.5rem; padding: 1.5rem; flex-direction: column; align-items: flex-start;">
                             <h3 style="margin-bottom: 0.5rem;">B.Tech — CSE (AI & ML)</h3>
-                            <p style="margin-bottom: 1rem; color: var(--text-dim);">Manav Rachna University, Faridabad | 2025 – 2029</p>
+                            <p style="margin-bottom: 1rem; color: var(--text-dim);">Manav Rachna University, Faridabad
+                                &nbsp;|&nbsp; 2025 – 2029</p>
                             <div class="tech-pills">
-                                <span class="tech-pill" style="color: var(--accent-primary); border: 1px solid var(--accent-primary);">SGPA: 7.71 / 10</span>
-                                <span class="tech-pill">1st Year</span>
+                                <span class="tech-pill"
+                                    style="color: var(--accent-primary); border: 1px solid var(--accent-primary);">SGPA:
+                                    8.0 / 10</span>
+                                <span class="tech-pill">2nd Year</span>
                             </div>
                         </div>
-                        <div class="project-card" style="padding: 1.5rem; flex-direction: column; align-items: flex-start;">
+                        <div class="project-card"
+                            style="padding: 1.5rem; flex-direction: column; align-items: flex-start;">
                             <h3 style="margin-bottom: 0.5rem;">BSc — Data Science & Applications</h3>
-                            <p style="margin-bottom: 1rem; color: var(--text-dim);">IIT Madras (Online Degree) | 2025 – 2029</p>
+                            <p style="margin-bottom: 1rem; color: var(--text-dim);">IIT Madras (Online Degree)
+                                &nbsp;|&nbsp; 2025 – 2029</p>
                             <div class="tech-pills">
-                                <span class="tech-pill">1st Year</span>
+                                <span class="tech-pill">2nd Year</span>
                             </div>
                         </div>
                     </div>
                     <div class="skill-group">
                         <h3><i class="fa-solid fa-school"></i> Schooling</h3>
-                        <div class="project-card" style="padding: 1.5rem; flex-direction: column; align-items: flex-start;">
+                        <div class="project-card"
+                            style="padding: 1.5rem; flex-direction: column; align-items: flex-start;">
                             <h3 style="margin-bottom: 0.5rem;">Class 12th — CBSE</h3>
-                            <p style="margin-bottom: 1rem; color: var(--text-dim);">Laxman Public School, New Delhi | 2025</p>
+                            <p style="margin-bottom: 1rem; color: var(--text-dim);">Laxman Public School, New Delhi
+                                &nbsp;|&nbsp; 2025</p>
                             <div class="tech-pills">
                                 <span class="tech-pill">Science Stream</span>
                                 <span class="tech-pill">Passout</span>
@@ -1001,7 +1099,6 @@
                     <span class="hero-greeting">Specialization</span>
                     <h2>My Technical Toolbox</h2>
                 </div>
-
                 <div class="skills-grid">
                     <div class="skill-group">
                         <h3><i class="fa-solid fa-laptop-code"></i> Development Skills</h3>
@@ -1015,12 +1112,32 @@
                                 <span>C Language</span>
                             </div>
                             <div class="skill-card">
+                                <i class="fa-brands fa-java"></i>
+                                <span>Java</span>
+                            </div>
+                            <div class="skill-card">
+                                <i class="fa-solid fa-robot"></i>
+                                <span>AI</span>
+                            </div>
+                            <div class="skill-card">
+                                <i class="fa-solid fa-brain"></i>
+                                <span>ML</span>
+                            </div>
+                            <div class="skill-card">
+                                <i class="fa-solid fa-database"></i>
+                                <span>DBMS</span>
+                            </div>
+                            <div class="skill-card">
+                                <i class="fa-solid fa-diagram-project"></i>
+                                <span>Data Structures</span>
+                            </div>
+                            <div class="skill-card">
                                 <i class="fa-brands fa-html5"></i>
-                                <span>HTML5</span>
+                                <span>HTML</span>
                             </div>
                             <div class="skill-card">
                                 <i class="fa-brands fa-css3-alt"></i>
-                                <span>CSS3</span>
+                                <span>CSS</span>
                             </div>
                             <div class="skill-card">
                                 <i class="fa-solid fa-pencil-ruler"></i>
@@ -1053,13 +1170,48 @@
                     <h2>My Favorite Projects</h2>
                 </div>
 
+                <!-- Featured: OrthoRad-ML -->
+                <div class="featured-project-wrapper">
+                    <div class="featured-label">
+                        <i class="fa-solid fa-star"></i> Newest Project
+                    </div>
+                    <div class="project-card-featured">
+                        <div>
+                            <div class="featured-icon"><i class="fa-solid fa-x-ray"></i></div>
+                            <h3>OrthoRad-ML</h3>
+                            <p>An AI-powered orthopaedic radiology tool that leverages machine learning to assist in
+                                interpreting X-ray images, detecting bone abnormalities, and supporting diagnostic
+                                decisions. Built to bridge the gap between clinical radiology and accessible AI.</p>
+                            <div class="tech-pills">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">Machine Learning</span>
+                                <span class="tech-pill">AI</span>
+                                <span class="tech-pill">Radiology</span>
+                                <span class="tech-pill">Vercel</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/aasthajha0218/OrthoRad/tree/main/orthorad-portfolio"
+                                target="_blank" class="project-link link-featured-github">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                            <a href="https://orthoradml.vercel.app" target="_blank"
+                                class="project-link link-featured-live">
+                                <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Projects -->
                 <div class="projects-grid">
-                    <!-- Project 1 -->
+                    <!-- Food Delivery App -->
                     <div class="project-card">
                         <div>
                             <div class="project-icon"><i class="fa-solid fa-utensils"></i></div>
                             <h3>Food Delivery App</h3>
-                            <p>Full-featured food ordering platform with cart management, menu browsing, and order tracking.</p>
+                            <p>Full-featured food ordering platform with cart management, menu browsing, and order
+                                tracking.</p>
                             <div class="tech-pills">
                                 <span class="tech-pill">HTML</span>
                                 <span class="tech-pill">CSS</span>
@@ -1067,35 +1219,20 @@
                             </div>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/aasthajha0218/ecomm" target="_blank" class="project-link link-github"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a href="#" class="project-link link-live"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>
+                            <a href="https://github.com/aasthajha0218/ecomm" target="_blank"
+                                class="project-link link-github">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Project 2 -->
-                    <div class="project-card">
-                        <div>
-                            <div class="project-icon"><i class="fa-solid fa-file-invoice"></i></div>
-                            <h3>Resume Builder</h3>
-                            <p>Dynamic resume generator allowing users to input details and download formatted PDF resumes instantly.</p>
-                            <div class="tech-pills">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                            </div>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/aasthajha0218" target="_blank" class="project-link link-github"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a href="#" class="project-link link-live"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 -->
+                    <!-- LMS System -->
                     <div class="project-card">
                         <div>
                             <div class="project-icon"><i class="fa-solid fa-school"></i></div>
                             <h3>LMS System</h3>
-                            <p>Learning Management System for course tracking, student assignment submission, and management.</p>
+                            <p>Learning Management System for course tracking, student assignment submission, and
+                                management.</p>
                             <div class="tech-pills">
                                 <span class="tech-pill">Python</span>
                                 <span class="tech-pill">HTML</span>
@@ -1103,34 +1240,40 @@
                             </div>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/aasthajha0218/mru-lms-app" target="_blank" class="project-link link-github"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a href="#" class="project-link link-live"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>
+                            <a href="https://github.com/aasthajha0218/mru-lms-app" target="_blank"
+                                class="project-link link-github">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Project 4 -->
+                    <!-- Library Manager -->
                     <div class="project-card">
                         <div>
                             <div class="project-icon"><i class="fa-solid fa-book"></i></div>
                             <h3>Library Manager</h3>
-                            <p>Inventory management system for books, issue/return tracking, and member profile management.</p>
+                            <p>Inventory management system for books, issue/return tracking, and member profile
+                                management.</p>
                             <div class="tech-pills">
                                 <span class="tech-pill">Python</span>
                                 <span class="tech-pill">C</span>
                             </div>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/aasthajha0218/mru-lms-app" target="_blank" class="project-link link-github"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a href="#" class="project-link link-live"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>
+                            <a href="https://github.com/aasthajha0218/mru-lms-app" target="_blank"
+                                class="project-link link-github">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Project 5 -->
+                    <!-- AI Portfolio -->
                     <div class="project-card">
                         <div>
                             <div class="project-icon"><i class="fa-solid fa-user-tie"></i></div>
                             <h3>AI Portfolio</h3>
-                            <p>Personal portfolio website showcasing AI projects, academic achievements, and coding expertise.</p>
+                            <p>Personal portfolio website showcasing AI projects, academic achievements, and coding
+                                expertise.</p>
                             <div class="tech-pills">
                                 <span class="tech-pill">HTML</span>
                                 <span class="tech-pill">CSS</span>
@@ -1138,24 +1281,10 @@
                             </div>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/aasthajha0218/portfolio" target="_blank" class="project-link link-github"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a href="#" class="project-link link-live"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 6 -->
-                    <div class="project-card">
-                        <div>
-                            <div class="project-icon"><i class="fa-solid fa-drafting-compass"></i></div>
-                            <h3>AutoCAD Design</h3>
-                            <p>Collection of 2D/3D technical drawings and engineering layouts for structural design projects.</p>
-                            <div class="tech-pills">
-                                <span class="tech-pill">AutoCAD</span>
-                            </div>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/aasthajha0218" target="_blank" class="project-link link-github"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a href="#" class="project-link link-live"><i class="fa-solid fa-up-right-from-square"></i> Demo</a>
+                            <a href="https://github.com/aasthajha0218/portfolio" target="_blank"
+                                class="project-link link-github">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1168,8 +1297,8 @@
                 <div class="contact-content">
                     <span class="hero-greeting">Get in touch</span>
                     <h2>Let's Connect</h2>
-                    <p>I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
-                    
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your
+                        visions.</p>
                     <div class="contact-cards">
                         <a href="mailto:aasthajha.1802@gmail.com" class="contact-card">
                             <i class="fa-solid fa-envelope"></i>
@@ -1196,7 +1325,8 @@
         <div class="container">
             <div class="social-icons-footer">
                 <a href="https://github.com/aasthajha0218" target="_blank"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/aastha-jha-b5a232388" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.linkedin.com/in/aastha-jha-b5a232388" target="_blank"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
                 <a href="mailto:aasthajha.1802@gmail.com"><i class="fa-solid fa-envelope"></i></a>
             </div>
             <p class="footer-built">Designed & Built by Aastha Jha &copy; 2026</p>
@@ -1204,12 +1334,11 @@
     </footer>
 
     <script>
-        // Theme Toggle Logic
+        // Theme Toggle
         const themeToggle = document.getElementById('theme-toggle');
         const themeIcon = themeToggle.querySelector('i');
         const html = document.documentElement;
 
-        // Check for saved theme
         const savedTheme = localStorage.getItem('theme') || 'dark';
         html.setAttribute('data-theme', savedTheme);
         updateThemeIcon(savedTheme);
@@ -1232,13 +1361,7 @@
 
         window.addEventListener('scroll', () => {
             const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-
+            nav.classList.toggle('scrolled', currentScroll > 50);
             if (currentScroll > lastScroll && currentScroll > 500) {
                 nav.classList.add('hidden');
             } else {
@@ -1250,14 +1373,10 @@
         // Typing Effect
         const typingText = document.getElementById('typing-text');
         const phrases = ["AIML Engineer", "Data Science Enthusiast", "Team Leader", "Problem Solver"];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typingDelay = 100;
+        let phraseIndex = 0, charIndex = 0, isDeleting = false, typingDelay = 100;
 
         function type() {
             const currentPhrase = phrases[phraseIndex];
-            
             if (isDeleting) {
                 typingText.textContent = currentPhrase.substring(0, charIndex - 1);
                 charIndex--;
@@ -1267,79 +1386,35 @@
                 charIndex++;
                 typingDelay = 150;
             }
-
             if (!isDeleting && charIndex === currentPhrase.length) {
                 isDeleting = true;
-                typingDelay = 2000; // Pause at end
+                typingDelay = 2000;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
                 typingDelay = 500;
             }
-
             setTimeout(type, typingDelay);
         }
 
-        function createStars() {
-            const container = document.getElementById('stars-container');
-            const starCount = 500; // Even more intense
-            
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                
-                const size = Math.random() * 3 + 0.5;
-                const top = Math.random() * 100;
-                const left = Math.random() * 100;
-                const duration = Math.random() * 1.5 + 1; // Faster for more "dynamic" feel
-                const delay = Math.random() * 5;
-                const opacity = Math.random() * 0.8 + 0.2;
-                
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.top = `${top}%`;
-                star.style.left = `${left}%`;
-                star.style.setProperty('--duration', `${duration}s`);
-                star.style.setProperty('--delay', `${delay}s`);
-                star.style.setProperty('--opacity', opacity);
-                
-                container.appendChild(star);
-            }
-        }
+        document.addEventListener('DOMContentLoaded', () => { type(); });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            type();
-            createStars();
-        });
-
-        // intersection Observer for Reveal on Scroll
-        const observerOptions = {
-            threshold: 0.1
-        };
-
+        // Scroll Reveal
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    
-                    // Update Active Nav link
                     const id = entry.target.getAttribute('id');
-                    const navLinks = document.querySelectorAll('.nav-link');
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${id}`) {
-                            link.classList.add('active');
-                        }
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
                     });
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1 });
 
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
 
-        // Mobile Menu Logic (Simple)
+        // Mobile Menu
         const menuToggle = document.getElementById('menu-toggle');
         const navLinksContainer = document.querySelector('.nav-links');
 
@@ -1347,19 +1422,21 @@
             if (navLinksContainer.style.display === 'flex') {
                 navLinksContainer.style.display = 'none';
             } else {
-                navLinksContainer.style.display = 'flex';
-                navLinksContainer.style.flexDirection = 'column';
-                navLinksContainer.style.position = 'absolute';
-                navLinksContainer.style.top = '100%';
-                navLinksContainer.style.left = '0';
-                navLinksContainer.style.width = '100%';
-                navLinksContainer.style.background = 'var(--bg-nav)';
-                navLinksContainer.style.padding = '2rem';
-                navLinksContainer.style.borderBottom = '1px solid var(--glass-border)';
+                Object.assign(navLinksContainer.style, {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    position: 'absolute',
+                    top: '100%',
+                    left: '0',
+                    width: '100%',
+                    background: 'var(--bg-nav)',
+                    padding: '2rem',
+                    borderBottom: '1px solid var(--glass-border)'
+                });
             }
         });
 
-        // Resume Modal Logic
+        // Resume Modal
         const resumeModal = document.getElementById('resume-modal');
         const viewResumeBtn = document.querySelector('a[href="resume.jpg"]');
         const closeModal = document.querySelector('.close-modal');
@@ -1369,7 +1446,7 @@
                 e.preventDefault();
                 resumeModal.style.display = 'flex';
                 setTimeout(() => resumeModal.classList.add('show'), 10);
-                document.body.style.overflow = 'hidden'; 
+                document.body.style.overflow = 'hidden';
             });
         }
 
@@ -1379,112 +1456,9 @@
             document.body.style.overflow = 'auto';
         }
 
-        if (closeModal) {
-            closeModal.addEventListener('click', hideModal);
-        }
-
-        if (resumeModal) {
-            resumeModal.addEventListener('click', (e) => {
-                if (e.target === resumeModal) hideModal();
-            });
-        }
-
-        // Dynamic Starry Stream Logic
-        const starCanvas = document.getElementById('star-stream-canvas');
-        const starCtx = starCanvas.getContext('2d');
-        let streamParticles = [];
-
-        function resizeStarCanvas() {
-            starCanvas.width = window.innerWidth;
-            starCanvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resizeStarCanvas);
-        resizeStarCanvas();
-
-        class StarStreamParticle {
-            constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = (Math.random() * 1.5) - 0.75;
-                this.speedY = (Math.random() * 1.5) - 0.75;
-                this.opacity = 1;
-                this.fadeSpeed = Math.random() * 0.015 + 0.005;
-                this.color = color;
-            }
-
-            draw() {
-                starCtx.fillStyle = this.color;
-                starCtx.globalAlpha = this.opacity;
-                starCtx.beginPath();
-                starCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                starCtx.fill();
-                
-                // Subtle glow
-                starCtx.shadowBlur = 8;
-                starCtx.shadowColor = this.color;
-            }
-
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.opacity > 0) {
-                    this.opacity -= this.fadeSpeed;
-                }
-            }
-        }
-
-        function handleStreamParticles() {
-            for (let i = 0; i < streamParticles.length; i++) {
-                streamParticles[i].update();
-                streamParticles[i].draw();
-                if (streamParticles[i].opacity <= 0) {
-                    streamParticles.splice(i, 1);
-                    i--;
-                }
-            }
-        }
-
-        function getStreamColor() {
-            const theme = document.documentElement.getAttribute('data-theme');
-            return theme === 'dark' ? 'rgba(255, 255, 255, 0.8)' : 'rgba(59, 130, 246, 0.8)';
-        }
-
-        function spawnStreamParticles(x, y, count = 2) {
-            const color = getStreamColor();
-            for (let i = 0; i < count; i++) {
-                streamParticles.push(new StarStreamParticle(x, y, color));
-            }
-        }
-
-        window.addEventListener('mousemove', (e) => {
-            spawnStreamParticles(e.clientX, e.clientY);
-        });
-
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) {
-                spawnStreamParticles(e.touches[0].clientX, e.touches[0].clientY);
-            }
-        }, { passive: true });
-
-        window.addEventListener('mousedown', (e) => {
-            spawnStreamParticles(e.clientX, e.clientY, 12);
-        });
-
-        window.addEventListener('touchstart', (e) => {
-            if (e.touches.length > 0) {
-                spawnStreamParticles(e.touches[0].clientX, e.touches[0].clientY, 12);
-            }
-        }, { passive: true });
-
-        function animateStarStream() {
-            starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
-            handleStreamParticles();
-            requestAnimationFrame(animateStarStream);
-        }
-
-        animateStarStream();
+        if (closeModal) closeModal.addEventListener('click', hideModal);
+        if (resumeModal) resumeModal.addEventListener('click', (e) => { if (e.target === resumeModal) hideModal(); });
     </script>
 </body>
+
 </html>
